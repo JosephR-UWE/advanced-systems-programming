@@ -67,6 +67,8 @@ The program was executed using:
 
 The program successfully outputs 21, confirming that the two stored integers, 15 and 6, have been added correctly.
 
+<img src="./screenshots/Task1_run.png" alt="Task 1 run" width="700">
+
 1.5 Program 2 – Adding Two User-Entered Integers
 
 The second assembly program, task1_2.asm, builds on the first example. Instead of using predefined values, it asks the user to enter two integers, adds them together and displays the calculation and result.
@@ -90,4 +92,88 @@ The executable was then run using:
 
 ./task1_2
 
-Testing with the values 15 and 6 produced the expected result of 21. This demonstrates that the program can accept user input, perform the addition and display the result correctly.
+Testing with the values 12 and 16 produced the expected result of 28. This demonstrates that the program can accept user input, perform the addition and display the result correctly.
+
+<img src="./screenshots/Task1_2_run.png" alt="Task 1_2 Running" width="700">
+
+
+
+
+------------------------------------------------------------------------------
+
+# Task 2 – Loops, Conditionals and Arrays
+
+The aim of this task was to develop an understanding of how loops and conditional statements can be implemented using x86 Assembly. Using sections 2.2 and 2.3 of the *PC Assembly Language* reference book, I translated the required programming logic into Assembly using the supplied `asm_io` library and the existing C driver.
+
+Three programs were developed:
+
+1. Welcome Message (`task2_welcome.asm`)** – Requests the user's name and a repetition count. It checks that the count is greater than 50 and less than 100 before printing the welcome message the requested number of times. An error message is displayed if the input is outside this range.
+2. Array Summation (`task2_array.asm`)** – Creates an array containing the integers 1 to 100, then iterates through the array to calculate and display the total.
+3. Range Summation (`task2_range.asm`)** – Extends the array program by asking the user for a starting and ending value. It validates the range before calculating and displaying the sum of the selected elements.
+
+# Program 1 – Welcome Message
+
+The first program demonstrates user input, conditional statements and loops.
+
+'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Task2_run.png'
+
+Here is the program running, as you can see it runs as expected to the explanation below
+
+The user's name is read one character at a time using `read_char` and stored in a memory buffer. The program then requests a repetition count and uses `CMP` with conditional jump instructions to check that the value is greater than 50 and less than 100.
+
+If the value is valid, a loop repeatedly displays the welcome message until the counter reaches zero. Otherwise, an error message is displayed.
+
+Key Assembly instructions used:
+
+- `CMP` – Compares two values and updates the processor flags.
+- `JLE` and `JGE` – Perform conditional jumps based on the comparison.
+- `DEC` – Decreases the repetition counter.
+- `JNE` – Repeats the loop while the counter is not zero.
+- `read_char` – Reads individual characters from user input.
+
+# Program 2 – Array Summation
+
+The second program demonstrates how arrays can be created, initialised and accessed using Assembly.
+
+Space for 100 integers is reserved using `resd 100`. The array is initialised using a loop, storing values from 1 to 100. The program then iterates through the array, adding each element to a running total held in `EAX`.
+
+The `EDI` register is used as a pointer to the current array element. It is increased by four bytes after each iteration because each integer occupies four bytes.
+
+The `LOOP` instruction automatically decreases `ECX` and repeats the loop until the counter reaches zero.
+
+The expected result is **5050**, which is the sum of all integers from 1 to 100.
+
+
+
+Here is the program running and some of the aformentioned code:
+
+'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Sum_of_array.png'
+
+'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Task2_array_run.png'
+
+'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Array_loop_code.png'
+
+
+# Program 3 – Range Summation
+
+The final program extends the previous array program by allowing the user to specify which section of the array should be summed.
+
+I created a new file ('Task2_range'), it has a lot of similarities to the previous program (task2_array) as it is an extension that allows user input to limit where the loop begins and ends
+
+The user enters a starting and ending number. Conditional comparisons check that both values are within the valid range of 1 to 100, and that the starting value is not greater than the ending value.
+
+The starting value is converted into an array offset by subtracting one and multiplying by four. This allows the program to locate the correct starting element in memory.
+
+The program calculates how many elements are included in the selected range and uses a loop to add them together. If the range is invalid, an error message is displayed instead.
+
+Here are some screenshots of the code and examples of it running and input validation working as expected:
+
+'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Task2_range.png'
+
+'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/task2_range_run.png'
+
+
+
+# Conclusion
+
+This task provided practical experience with Assembly control structures, including conditional jumps, loops, arrays and memory addressing. It also demonstrated how higher-level programming concepts can be implemented using processor registers, comparisons and jump instructions.
