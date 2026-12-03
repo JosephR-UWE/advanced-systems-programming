@@ -8,6 +8,7 @@ UWE Bristol
 
 This repository contains the files and README's for the first assessment of Operating Systems
 
+Each Worksheet has it's own README for its relevant content, but a links to  all the README's will be included in this one.
 #Worksheets involved:
 Worksheet 0 
 Worksheet 1
