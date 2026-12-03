@@ -115,7 +115,7 @@ Three programs were developed:
 
 The first program demonstrates user input, conditional statements and loops.
 
-'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Task2_run.png'
+<img src="./screenshots/Task2_run.png" alt="Task 2 Run" width="700">
 
 Here is the program running, as you can see it runs as expected to the explanation below
 
@@ -147,13 +147,9 @@ The expected result is **5050**, which is the sum of all integers from 1 to 100.
 
 Here is the program running and some of the aformentioned code:
 
-'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Sum_of_array.png'
-
-'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Task2_array_run.png'
-
-'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Array_loop_code.png'
-
-
+<img src="./screenshots/Sum_of_array.png" alt="Sum Of Array" width="700">
+<img src="./screenshots/Task2_array_run.png" alt="Task 2 Array Run" width="700">
+<img src="./screenshots/Array_loop_code.png" alt="Array Loop Code" width="700">
 # Program 3 – Range Summation
 
 The final program extends the previous array program by allowing the user to specify which section of the array should be summed.
@@ -168,11 +164,8 @@ The program calculates how many elements are included in the selected range and 
 
 Here are some screenshots of the code and examples of it running and input validation working as expected:
 
-'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/Task2_range.png'
-
-'/home/joseph2.rocheleau/Y2/Operating_Systems/advanced-systems-programming/Worksheet-1/screenshots/task2_range_run.png'
-
-
+<img src="./screenshots/Task2_range.png" alt="task 2 range" width="700">
+<img src="./screenshots/task2_range_run.png" alt="task 2 range run" width="700">
 
 # Conclusion
 
