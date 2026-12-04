@@ -170,3 +170,88 @@ Here are some screenshots of the code and examples of it running and input valid
 # Conclusion
 
 This task provided practical experience with Assembly control structures, including conditional jumps, loops, arrays and memory addressing. It also demonstrated how higher-level programming concepts can be implemented using processor registers, comparisons and jump instructions.
+
+
+
+# Task 3 – Automating Compilation Using Make
+
+# Overview
+
+The aim of this task was to use the `make` build automation tool to simplify the compilation and linking process for the programs developed in Tasks 1 and 2.
+
+Previously, each Assembly program had to be compiled and linked individually using NASM and GCC. A Makefile was created to automate this process, allowing all five executable programs to be built using a single command.
+
+# Makefile Implementation
+
+A Makefile was created in the root directory of the repository. It contains a series of rules defining the targets, prerequisites and commands required to build each executable.
+
+The Makefile uses the following tools:
+
+- **NASM** – Assembles the `.asm` source files into object files.
+- **GCC** – Compiles the C driver and links the object files into executable programs.
+- **Make** – Manages the build process by checking dependencies and determining which files need to be rebuilt.
+
+The `SRC` variable specifies the location of the Worksheet 1 source files, while the `PROGRAMS` variable lists all five executable programs.
+
+# Build Targets
+
+The Makefile includes the following targets:
+
+- all – The default target, which builds all five executable programs.
+- task1 – Builds the first Task 1 Assembly program.
+- task1_2 – Builds the second Task 1 Assembly program.
+- task2_welcome – Builds the Task 2 welcome message program.
+- task2_array – Builds the Task 2 array summation program.
+- task2_range – Builds the Task 2 range summation program.
+- clean – Removes generated object files and executable programs.
+
+Each executable has dependencies on its Assembly source file, the C driver object file and the Assembly support library object file. This ensures that the required files are available before linking takes place.
+
+The NASM `-I` option is also used to specify the directory containing `asm_io.inc`, allowing the assembler to locate the required include file.
+
+<img src="./screenshots/MakeFileCompileExample.png" alt="Makefilecode" width="700">
+
+
+# Building the Programs
+
+To build all five programs, the following command is executed from the repository root:
+
+```bash
+make
+```
+
+Make checks the dependencies for each target and executes the necessary NASM and GCC commands to generate the executables.
+
+Individual programs can also be built by specifying their target. For example:
+
+```bash
+make Worksheet-1/src/task2_array
+```
+
+To remove the generated object files and executables, the following command is used:
+
+```bash
+make clean
+```
+
+# Testing and Results
+
+The Makefile was tested by first running `make clean` to remove previously generated files, followed by `make` to rebuild all five programs.
+
+A second execution of `make` confirmed that the build system recognised that the programs were already up to date and did not unnecessarily recompile them.
+
+This demonstrated how Make uses file dependencies and timestamps to avoid repeating compilation steps when the source files have not changed.
+
+
+Here is the make file running for the first time, where it compiles all the files and stores them within src
+
+<img src="./screenshots/Makefilerunning.png" alt="Makefilerunning" width="700">
+
+When running the makefile a second time, it declares there are no more actions to perform, proving the compiled files are all within the src file now
+
+<img src="./screenshots/MakeReRun.png" alt="MakeReRun" width="700">
+# Conclusion
+
+This task demonstrated how Make can automate the compilation and linking of multiple Assembly programs. By defining targets, prerequisites and recipes in a Makefile, the build process became more efficient and easier to manage.
+
+It also provided experience with build dependencies and demonstrated how individual targets can be built independently or collectively through the default `all` target.
