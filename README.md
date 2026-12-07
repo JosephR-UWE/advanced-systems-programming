@@ -19,6 +19,15 @@ Each worksheet has its own README containing the relevant implementation details
 3. [Worksheet 2 Part 1 – Operating System Development](Worksheet-2-p1/README.md)
 4. [Worksheet 2 Part 2 – Inputs and Interrupts](Worksheet-2-p2/README.md)
 
+Whilst I'm aware worksheet 0 is not required, I thought I would put it in as it was in the repo at the beginning and there was little reason in removing it.
+
+Sources and help:
+
+Ai was used for the purposes of copying code from the worksheets into their respective files and for commenting code.
+Primarily I used the OS handbook, W3schools and ai to edit code, check for errors and making sure I was up to spec.
+
+I asked my housemate for advice and assisted with troubleshooting conversely, and we compared how our programs ran and what we did differently, but we did not work together as such.
+
 ## Compilation and Execution
 
 Compilation and execution instructions for each worksheet are documented in its respective README.
